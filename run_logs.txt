@@ -1,0 +1,52 @@
+=== python3 -O verify_c21c_arb.py ===
+[Arb] PASS in 0.201s (dps=480)
+  t0 (240d)  = 0.230607361896454609860659507485535027597918436770159633845891238585085722604652798531080245854305543741662285472855001218141782180005804588917640053950866952927465641087049782723425185885871518797481794539379430544458524062098479668147788649
+  y0 / r     >= 1.22031e+4 (strictly in upper half-plane)
+  E_tot[0]   <= 3.31261e-403 (theta<=3.269e-456, disc<=3.676e-819, quad<=3.313e-403)
+  E_tot[1]   <= 6.71660e-403
+  E_tot[2]   <= 1.36185e-402
+  |H(z0)|    <= 6.39296e-337
+  |H'(z0)|   >= 5.54735e-201
+  M2         <= 4.54585e-81
+  Rouche LHS <= 2.27293e-329
+  Rouche RHS >= 5.54735e-325
+  Margin     >= 2.44062e+4x
+  [NEG-CTRL REJECTED] raw_json_float: VERIFICATION FAILED [JSON_FLOAT]: float token disallowed: 2.0
+  [NEG-CTRL REJECTED] raw_json_dup_key: VERIFICATION FAILED [JSON_DUP_KEY]: duplicate JSON key 'U_num'
+  [NEG-CTRL REJECTED] wrong_constant: VERIFICATION FAILED [WRONG_CONSTANT]: constant must be C_21c
+  [NEG-CTRL REJECTED] wrong_t0_den_pow10: VERIFICATION FAILED [WRONG_DECIMALS]: t0_den_pow10 must equal 240
+  [NEG-CTRL REJECTED] stale_t0_record: VERIFICATION FAILED [STALE_RECORD]: t0 does not strictly exceed previous 120-digit [Tir2026-21c-v2] record
+  [NEG-CTRL REJECTED] t0_decimal_mismatch: VERIFICATION FAILED [DECIMAL_MISMATCH]: t0_decimal mismatch with t0_num / 10^t0_den_pow10
+  [NEG-CTRL REJECTED] disk_touches_real_axis: VERIFICATION FAILED [DISK_REAL_AXIS]: Disk D(z0, r) not strictly in upper half-plane (y0 <= r)
+  [NEG-CTRL REJECTED] t0_bumped_1ulp_rouche_fail: VERIFICATION FAILED [ROUCHE_FAIL]: Rouche inequality FAILED: LHS=4.54585e-321 >= RHS=5.54735e-325
+  [NEG-CTRL REJECTED] shifted_x0_center: VERIFICATION FAILED [ROUCHE_FAIL]: Rouche inequality FAILED: LHS=5.99495e-321 >= RHS=7.17201e-325
+  [NEG-CTRL REJECTED] invalid_strip_v0: VERIFICATION FAILED [INVALID_STRIP]: v0 must be strictly less than pi/8
+  [NEG-CTRL REJECTED] insufficient_N: VERIFICATION FAILED [DERIV_NOT_POS]: Lower bound on |H'(z0)| is not strictly positive
+[Arb] All 11/11 targeted negative controls rejected.
+
+=== python3 -O verify_c21c_intiv.py ===
+[intiv] PASS in 17.537s (precision=1660 bits, zero external deps)
+  t0 (240d)  = 0.230607361896454609860659507485535027597918436770159633845891238585085722604652798531080245854305543741662285472855001218141782180005804588917640053950866952927465641087049782723425185885871518797481794539379430544458524062098479668147788649
+  y0 / r     >= 1.22031e+4 (strictly in upper half-plane)
+  E_tot[0]   <= 3.31261e-403
+  E_tot[1]   <= 6.71660e-403
+  E_tot[2]   <= 1.36185e-402
+  |H(z0)|    <= 6.39296e-337
+  |H'(z0)|   >= 5.54735e-201
+  M2         <= 4.54585e-81
+  Rouche LHS <= 2.27293e-329
+  Rouche RHS >= 5.54735e-325
+  Margin     >= 2.44062e+4x
+  [NEG-CTRL REJECTED] raw_json_float: INTIV CHECK FAILED [JSON_FLOAT]: float token disallowed: 1.0
+  [NEG-CTRL REJECTED] raw_json_dup_key: INTIV CHECK FAILED [JSON_FLOAT]: float token disallowed: 0.5
+  [NEG-CTRL REJECTED] raw_json_dup_int_key: INTIV CHECK FAILED [JSON_DUP_KEY]: duplicate JSON key 'U_num'
+  [NEG-CTRL REJECTED] wrong_constant: INTIV CHECK FAILED [WRONG_CONSTANT]: constant must be C_21c
+  [NEG-CTRL REJECTED] wrong_t0_den_pow10: INTIV CHECK FAILED [WRONG_DECIMALS]: t0_den_pow10 must equal 240
+  [NEG-CTRL REJECTED] stale_t0_record: INTIV CHECK FAILED [STALE_RECORD]: t0 must strictly exceed prior 120-digit [Tir2026-21c-v2] record
+  [NEG-CTRL REJECTED] t0_decimal_mismatch: INTIV CHECK FAILED [DECIMAL_MISMATCH]: t0_decimal string mismatch
+  [NEG-CTRL REJECTED] disk_touches_real_axis: INTIV CHECK FAILED [DISK_REAL_AXIS]: Disk D(z0, r) touches or crosses the real axis
+  [NEG-CTRL REJECTED] t0_bumped_1ulp_rouche_fail: INTIV CHECK FAILED [ROUCHE_FAIL]: Rouche check FAILED: LHS=4.54585e-321 >= RHS=5.54735e-325
+  [NEG-CTRL REJECTED] shifted_x0_center: INTIV CHECK FAILED [ROUCHE_FAIL]: Rouche check FAILED: LHS=5.99495e-321 >= RHS=7.17201e-325
+  [NEG-CTRL REJECTED] invalid_strip_v0: INTIV CHECK FAILED [INVALID_STRIP]: v0 must be strictly less than pi/8
+  [NEG-CTRL REJECTED] insufficient_N: INTIV CHECK FAILED [DERIV_NOT_POS]: |H'(z0)| lower bound is not strictly positive
+[intiv] All 12/12 targeted negative controls rejected.
